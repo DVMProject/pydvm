@@ -217,7 +217,13 @@ class DVMRest:
 
         # GET responses have historically contained stray escaped newlines that break json.loads
         content = result.content.decode('utf-8').replace("\\n", "")
-        resultObj = json.loads(content)
+
+        # Try to decode to JSON
+        try:
+            resultObj = json.loads(content)
+        except json.decoder.JSONDecodeError:
+            self.logger.error(f"Failed to decode response data: {content}")
+            raise ValueError(f"Got invalid response for REST path {path}: {content}")
 
         # Ensure we got a response status
         if "status" not in resultObj:
