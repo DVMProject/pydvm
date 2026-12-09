@@ -21,3 +21,19 @@ rest_resp = dvm_rest.get("/peer/list")
 for peer in rest_resp['peers']:
   print(peer)
 ```
+
+## DVMPeerLink
+
+`dvmpeerlink.py` is used to interact with a DVM FNE's peer interface. It authenticates like a normal peer and can execute various queries.
+
+Currently, the only supported operations are querying the loaded key container data
+
+### Usage
+
+```python
+from .pydvm.dvmpeerlink import FnePeerClient
+
+client = FnePeerClient('127.0.0.1', 62031, 90001, "PASSWORD")
+
+ekcBytes = client.keys.getEkcBytes("REMOTEACCESSPASSWORD")
+```
