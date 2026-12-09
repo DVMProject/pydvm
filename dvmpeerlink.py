@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import secrets
 import socket
 import struct
 import time
 
-from fnenetproto import *
+from .fnenetproto import *
 
 _KEY_UPDATE_STATUS_BUSY = 0x01
 
@@ -208,6 +209,8 @@ class FnePeerClient:
         self.peer_password = peer_password
         self.timeout = timeout
         self.retries = max(1, retries)
+
+        self.logger = logging.getLogger(__name__)
 
     def _send_and_wait(self, sock: socket.socket, frame: bytes, expect_function: FneNetFunction,
                         expect_stream_id: int) -> list[bytes]:
